@@ -12,7 +12,7 @@ Adaptive UI 55 is based on macOS 0.9.4. This build has only been tested in a sim
 
 ## Install
 
-Fully extract `CodexUsageCard-Adaptive-v0.9.4-adaptive.1.zip`. Keep the extracted folder intact. Use either the included `安装.command` or, from the folder containing `manage.cjs`:
+Fully extract `CodexUsageCard-Adaptive-v1.0.0.zip`. Keep the extracted folder intact. Use either the included `安装.command` or, from the folder containing `manage.cjs`:
 
 ```bash
 node --version

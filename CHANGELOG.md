@@ -1,3 +1,7 @@
+# v1.0.0 · Brantley Han
+
+首个独立适配版。支持横竖布局切换、窄栏简化、收起恢复及悬停详情。以下为原项目历史。
+
 # Changelog
 
 ## v0.9.4 Beta — first public candidate (macOS)

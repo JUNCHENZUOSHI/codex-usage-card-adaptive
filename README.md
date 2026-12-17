@@ -1,6 +1,8 @@
 # Codex Usage Card Adaptive
 
-**macOS 测试版 · UI 55**　[下载安装包](https://github.com/JUNCHENZUOSHI/codex-usage-card-adaptive/releases/tag/v0.9.4-adaptive.1)
+横竖布局适配与维护 · [Brantley Han](https://github.com/JUNCHENZUOSHI)
+
+**macOS 正式版 v1.0.0 · UI 55**　[下载安装包](https://github.com/JUNCHENZUOSHI/codex-usage-card-adaptive/releases/tag/v1.0.0)
 
 在 Codex 桌面客户端侧栏查看 5 小时和每周剩余额度。宽侧栏横排，窄导航条竖排。空间不足时简化或隐藏，悬停查看重置时间。可用数据取决于账户和客户端。
 

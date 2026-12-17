@@ -767,7 +767,7 @@ function windowsCodexCandidates(appPath) {
     path.join(root, 'resources', 'codex-cli', 'codex.exe')];
 }
 
-var AGENT_VERSION = '0.9.4-private';
+var AGENT_VERSION = '1.0.0';
 
 function parseArgs(argv) {
   const options = {
@@ -792,7 +792,7 @@ function log(message) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   options.codexBin = resolveCodexBin(options.codexBin, options.appPath);
-  log(`codex-usage-badge private v${AGENT_VERSION} started: local CDP + Codex app-server only.`);
+  log(`codex-usage-card-adaptive v${AGENT_VERSION} started: local CDP + Codex app-server only.`);
 
   const injector = new RendererInjector({ port: options.port });
   let stopped = false;
