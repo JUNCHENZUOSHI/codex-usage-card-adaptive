@@ -29,16 +29,28 @@
     .label { color: #bfc8c4; font-size: 9px; line-height: 10px; white-space: nowrap; }
     .percent { font-size: 14px; line-height: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .status { display: none; }
+    .popup { display: none; position: fixed; width: 300px; padding: 14px 16px; border: 1px solid #555b59; border-radius: 14px; background: #2b2b2b; color: #f2f4f3; box-shadow: 0 12px 32px #0008; z-index: 2; }
+    :host(:hover) .popup, :host(:focus-within) .popup { display: block; }
+    .popup-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    .popup-windows { display: flex; gap: 28px; }
+    .popup-window { flex: 1; min-width: 0; }
+    .popup-label { color: #c4cbc8; font-size: 12px; }
+    .popup-percent { font-size: 28px; line-height: 32px; font-weight: 700; margin: 4px 0; }
+    .popup-reset, .popup-credit { color: #bfc8c4; font-size: 11px; white-space: nowrap; }
+    .popup-divider { height: 1px; background: #505452; margin: 14px 0 10px; }
+    .popup-credit + .popup-credit { margin-top: 6px; }
     a { color: #b8d3fb; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .collapsed .meters, .collapsed .status { display: none; }
     .collapsed header { margin: 0; }
     .collapsed .card { width: auto; padding: 6px 9px; }
     @media (max-width: 520px) { :host { left: 70px; bottom: 18px; } }
-  </style><div class="card"><header><strong>剩余额度</strong><div><button class="refresh" type="button" aria-label="刷新额度" title="刷新额度">↻</button><button class="toggle" type="button" aria-label="收起额度卡片" title="收起">−</button></div></header><div class="meters"></div><div class="status"></div></div>`;
+  </style><div class="card" tabindex="0"><header><strong>剩余额度</strong><div><button class="refresh" type="button" aria-label="刷新额度" title="刷新额度">↻</button><button class="toggle" type="button" aria-label="收起额度卡片" title="收起">−</button></div></header><div class="meters"></div><div class="status"></div></div><div class="popup" role="dialog" aria-label="Plus 剩余额度"><div class="popup-title">Plus 剩余额度</div><div class="popup-windows"></div><div class="popup-divider"></div><div class="popup-credit reset-count"></div><div class="popup-credit reset-expiry"></div></div>`;
   const card = root.querySelector('.card');
   const meters = root.querySelector('.meters');
   const status = root.querySelector('.status');
+  const popup = root.querySelector('.popup');
+  const popupWindows = root.querySelector('.popup-windows');
   let loading = false;
   let pageBody = null;
 
@@ -68,6 +80,27 @@
     const ms = seconds < 1e12 ? seconds * 1000 : seconds;
     const date = new Date(ms);
     return Number.isNaN(date.getTime()) ? '' : ` · ${date.toLocaleString('zh-CN', {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 重置`;
+  };
+  const dateText = value => {
+    const n = num(value); if (!n) return '';
+    const date = new Date(n < 1e12 ? n * 1000 : n);
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  };
+  const renderPopup = (body, windows) => {
+    popupWindows.replaceChildren();
+    for (const item of windows) {
+      const column = document.createElement('div'); column.className = 'popup-window';
+      const label = document.createElement('div'); label.className = 'popup-label'; label.textContent = item.label;
+      const percent = document.createElement('div'); percent.className = 'popup-percent'; percent.textContent = item.unavailable ? '—' : `${item.remaining}%`;
+      const reset = document.createElement('div'); reset.className = 'popup-reset';
+      reset.textContent = item.resetsAt ? `${dateText(item.resetsAt)} 重置` : '重置时间暂不可用';
+      column.append(label,percent,reset); popupWindows.append(column);
+    }
+    const source = body?.reset_credits ?? body?.resetCredits ?? body?.rate_limit_reset_credits ?? body?.credits ?? {};
+    const count = num(source.available ?? source.available_count ?? source.count ?? source.remaining);
+    const expiry = dateText(source.next_expiry ?? source.nextExpiry ?? source.expires_at ?? source.expiresAt);
+    root.querySelector('.reset-count').textContent = `重置卡：${count === null ? '暂无数据' : `${count} 张可用`}`;
+    root.querySelector('.reset-expiry').textContent = `最近到期：${expiry || '暂无数据'}`;
   };
   const showStatus = (message, link = true) => {
     status.replaceChildren(document.createTextNode(message));
@@ -126,6 +159,7 @@
       if (!body) throw new Error(lastError || 'usage unavailable');
       const windows = findWindows(body);
       render(windows);
+      renderPopup(body, windows.length ? windows : [{label:'5h额度',unavailable:true},{label:'周额度',unavailable:true}]);
       showStatus(windows.length ? `更新于 ${new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}` : '当前账户暂无可读取的额度');
     } catch {
       render([]);
@@ -138,6 +172,7 @@
       const windows = findWindows(pageBody);
       if (windows.length) {
         render(windows);
+        renderPopup(pageBody, windows);
         showStatus(`更新于 ${new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}`);
       }
     }
@@ -194,6 +229,9 @@
       host.style.bottom = 'auto';
       host.style.top = `${Math.round(anchor.top + (anchor.height - height) / 2)}px`;
     }
+    const hostRect = host.getBoundingClientRect();
+    popup.style.left = `${Math.max(8, Math.round(hostRect.left - 24))}px`;
+    popup.style.top = `${Math.max(8, Math.round(hostRect.top - 170))}px`;
     if (!host.dataset.started) { host.dataset.started = 'true'; refresh(); }
   };
   root.querySelector('.refresh').addEventListener('click', refresh);

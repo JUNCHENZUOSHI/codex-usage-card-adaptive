@@ -22,6 +22,8 @@ const path = require('node:path');
     assert.equal(await page.getByRole('meter').count(), 2);
     assert.equal(await page.getByRole('meter', { name: '5 小时剩余额度' }).getAttribute('aria-valuenow'), '75');
     assert.equal(await page.getByRole('meter', { name: '每周剩余额度' }).getAttribute('aria-valuenow'), '30');
+    assert.match(await page.locator('#codex-web-usage-card').evaluate(el => el.shadowRoot.querySelector('.popup').textContent), /Plus 剩余额度/);
+    assert.match(await page.locator('#codex-web-usage-card').evaluate(el => el.shadowRoot.querySelector('.popup').textContent), /重置卡/);
     await page.evaluate(() => document.dispatchEvent(new CustomEvent('codex-usage-response', { detail: { rate_limit: { primary_window: { used_percent: 12 } } } })));
     await page.waitForFunction(() => document.querySelector('#codex-web-usage-card').shadowRoot.querySelectorAll('[role=meter]').length === 1);
     assert.equal(await page.getByRole('meter').getAttribute('aria-valuenow'), '88');
