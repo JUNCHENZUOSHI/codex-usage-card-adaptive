@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Codex Usage Card · Web",
+  "version": "0.1.8",
+  "description": "在 Codex 网页显示当前账户的剩余额度。",
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

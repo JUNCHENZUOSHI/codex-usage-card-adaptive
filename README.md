@@ -34,3 +34,7 @@
 ## 本地测试
 
 在已安装 Playwright 和 Chromium 的环境中运行 `node check.cjs`。脚本使用模拟侧栏并重新生成预览图。
+
+## 网页版扩展
+
+Chrome 扩展位于 [`web-extension`](web-extension)。在 `chrome://extensions` 开启开发者模式后，选择「加载已解压的扩展程序」。当前网页版扩展为 0.1.8，样式参考桌面客户端。网页版用量接口属于内部接口，可能随网页版本变化。
