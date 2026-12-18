@@ -1,6 +1,6 @@
 # Codex Usage Card 网页版
 
-Brantley Han 制作的 Chrome 浏览器扩展，当前版本 0.1.9。在 `chatgpt.com` 的聊天和 Codex 页面显示剩余额度卡片，支持刷新和收起。
+Brantley Han 制作的 Chrome 浏览器扩展，当前版本 0.2.2。在 `chatgpt.com` 的聊天和 Codex 页面显示剩余额度卡片，支持刷新和收起。
 
 ![离线模拟预览](preview.png)
 

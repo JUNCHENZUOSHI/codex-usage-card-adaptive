@@ -35,7 +35,9 @@
     .popup-windows { display: flex; gap: 28px; }
     .popup-window { flex: 1; min-width: 0; }
     .popup-label { color: #c4cbc8; font-size: 12px; }
-    .popup-percent { font-size: 28px; line-height: 32px; font-weight: 700; margin: 4px 0; }
+    .popup-percent { color: #f2f4f3; font-size: 28px; line-height: 32px; font-weight: 700; margin: 4px 0; }
+    .popup-window:nth-child(1) .popup-percent { color: #43d58a; }
+    .popup-window:nth-child(2) .popup-percent { color: #31b7bd; }
     .popup-reset, .popup-credit { color: #bfc8c4; font-size: 11px; white-space: nowrap; }
     .popup-divider { height: 1px; background: #505452; margin: 14px 0 10px; }
     .popup-credit + .popup-credit { margin-top: 6px; }
@@ -230,8 +232,10 @@
       host.style.top = `${Math.round(anchor.top + (anchor.height - height) / 2)}px`;
     }
     const hostRect = host.getBoundingClientRect();
-    popup.style.left = `${Math.max(8, Math.round(hostRect.left - 24))}px`;
-    popup.style.top = `${Math.max(8, Math.round(hostRect.top - 170))}px`;
+    const popupWidth = popup.offsetWidth || 300;
+    const popupHeight = popup.offsetHeight || 190;
+    popup.style.left = `${Math.max(8, Math.round(hostRect.left - 20))}px`;
+    popup.style.top = `${Math.max(8, Math.round(hostRect.top - popupHeight - 8))}px`;
     if (!host.dataset.started) { host.dataset.started = 'true'; refresh(); }
   };
   root.querySelector('.refresh').addEventListener('click', refresh);

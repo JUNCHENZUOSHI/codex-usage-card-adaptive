@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Codex Usage Card · Web",
-  "version": "0.1.9",
+  "version": "0.2.2",
   "description": "在 Codex 网页显示当前账户的剩余额度。",
   "content_scripts": [
     {
